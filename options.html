@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LocalMind Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" fill="url(#og)"/>
+          <path d="M8 12h8M12 8v8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="og" x1="0" y1="0" x2="24" y2="24">
+              <stop offset="0%" stop-color="#6366f1"/>
+              <stop offset="100%" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <h1>LocalMind Settings</h1>
+      </div>
+      <div id="saveStatus" class="save-status"></div>
+    </header>
+
+    <main class="settings-main">
+      <!-- Connection Settings -->
+      <section class="settings-section">
+        <h2>Connection</h2>
+        <div class="setting-group">
+          <label class="setting-label" for="ollamaUrl">
+            Ollama URL
+            <span class="setting-desc">The URL where Ollama is running (default: http://localhost:11434)</span>
+          </label>
+          <div class="input-row">
+            <input type="url" id="ollamaUrl" class="text-input" placeholder="http://localhost:11434" value="http://localhost:11434">
+            <button class="btn btn-secondary" id="testConnectionBtn">Test</button>
+          </div>
+          <div class="connection-status" id="connectionStatus"></div>
+        </div>
+      </section>
+
+      <!-- Model Settings -->
+      <section class="settings-section">
+        <h2>Model</h2>
+        <div class="setting-group">
+          <label class="setting-label" for="defaultModel">
+            Default Model
+            <span class="setting-desc">The model to use for chat conversations.</span>
+          </label>
+          <select id="defaultModel" class="select-input">
+            <option value="">Loading...</option>
+          </select>
+          <a href="setup.html" class="link-btn">Install more models →</a>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label" for="temperature">
+            Temperature
+            <span class="setting-desc">Controls response creativity. Lower = more focused, Higher = more creative.</span>
+          </label>
+          <div class="slider-row">
+            <input type="range" id="temperature" min="0" max="2" step="0.1" value="0.7">
+            <span class="slider-value" id="temperatureValue">0.7</span>
+          </div>
+          <div class="slider-labels">
+            <span>Focused (0)</span>
+            <span>Balanced (1)</span>
+            <span>Creative (2)</span>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label" for="maxTokens">
+            Max Response Length
+            <span class="setting-desc">Maximum number of tokens in each response (higher = longer responses but slower).</span>
+          </label>
+          <select id="maxTokens" class="select-input">
+            <option value="512">512 — Quick answers</option>
+            <option value="1024">1024 — Standard</option>
+            <option value="2048" selected>2048 — Detailed (recommended)</option>
+            <option value="4096">4096 — Very detailed</option>
+            <option value="-1">Unlimited</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- System Prompt -->
+      <section class="settings-section">
+        <h2>System Prompt</h2>
+        <div class="setting-group">
+          <label class="setting-label" for="systemPrompt">
+            Custom System Prompt
+            <span class="setting-desc">Instructions sent to the AI at the start of every conversation.</span>
+          </label>
+          <textarea id="systemPrompt" class="textarea-input" rows="5" placeholder="You are a helpful AI assistant..."></textarea>
+          <button class="btn btn-ghost btn-sm" id="resetSystemPrompt">Reset to default</button>
+        </div>
+
+        <!-- Quick Prompt Templates -->
+        <div class="setting-group">
+          <label class="setting-label">
+            Quick Templates
+            <span class="setting-desc">Click to apply a preset system prompt.</span>
+          </label>
+          <div class="template-grid">
+            <button class="template-btn" data-template="general">
+              🤖 General Assistant
+            </button>
+            <button class="template-btn" data-template="email">
+              ✉️ Email Writing Expert
+            </button>
+            <button class="template-btn" data-template="summary">
+              📝 Document Summarizer
+            </button>
+            <button class="template-btn" data-template="code">
+              💻 Code Assistant
+            </button>
+            <button class="template-btn" data-template="editor">
+              ✏️ Writing Editor
+            </button>
+            <button class="template-btn" data-template="analyst">
+              📊 Data Analyst
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Context Menu -->
+      <section class="settings-section">
+        <h2>Browser Integration</h2>
+        <div class="setting-group">
+          <div class="toggle-row">
+            <div>
+              <label class="setting-label">Context Menu</label>
+              <span class="setting-desc">Show "Send to LocalMind" in right-click menu when text is selected.</span>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="contextMenuEnabled" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Danger Zone -->
+      <section class="settings-section danger-section">
+        <h2>Data</h2>
+        <div class="setting-group">
+          <p class="setting-desc">Clear all chat history stored in this extension.</p>
+          <button class="btn btn-danger" id="clearHistoryBtn">Clear Chat History</button>
+        </div>
+      </section>
+
+      <!-- Save button -->
+      <div class="save-bar">
+        <button class="btn btn-primary btn-lg" id="saveBtn">Save Settings</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

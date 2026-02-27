@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LocalMind</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" fill="url(#gradient)"/>
+            <path d="M8 12h8M12 8v8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="gradient" x1="0" y1="0" x2="24" y2="24">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="logo-text">LocalMind</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="model-selector-wrap">
+          <select id="modelSelect" class="model-select">
+            <option value="">Loading models...</option>
+          </select>
+        </div>
+        <button class="icon-btn" id="newChatBtn" title="New chat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="settingsBtn" title="Settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Status bar -->
+    <div class="status-bar" id="statusBar">
+      <div class="status-indicator" id="statusIndicator"></div>
+      <span id="statusText">Connecting to Ollama...</span>
+    </div>
+
+    <!-- Offline/Setup notice -->
+    <div class="setup-notice" id="setupNotice" style="display:none">
+      <div class="setup-notice-icon">⚠️</div>
+      <div class="setup-notice-content">
+        <strong>Ollama not detected</strong>
+        <p>LocalMind needs Ollama running locally to work.</p>
+        <button class="btn btn-primary" id="setupBtn">Setup Guide</button>
+      </div>
+    </div>
+
+    <!-- Messages area -->
+    <main class="messages" id="messages">
+      <!-- Welcome screen shown when no messages -->
+      <div class="welcome" id="welcome">
+        <div class="welcome-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" fill="url(#wg)"/>
+            <path d="M8 12h8M12 8v8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="wg" x1="0" y1="0" x2="24" y2="24">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h2>How can I help?</h2>
+        <p>Your local AI assistant — runs entirely on your machine.</p>
+        <div class="quick-prompts">
+          <button class="quick-prompt" data-prompt="Help me write a professional email to decline a meeting invitation politely.">
+            <span class="qp-icon">✉️</span>
+            <span>Draft an email</span>
+          </button>
+          <button class="quick-prompt" data-prompt="Summarize the following text in 3-5 bullet points:\n\n">
+            <span class="qp-icon">📝</span>
+            <span>Summarize text</span>
+          </button>
+          <button class="quick-prompt" data-prompt="Improve the writing and clarity of this text:\n\n">
+            <span class="qp-icon">✨</span>
+            <span>Improve writing</span>
+          </button>
+          <button class="quick-prompt" data-prompt="Translate the following text to English:\n\n">
+            <span class="qp-icon">🌐</span>
+            <span>Translate</span>
+          </button>
+          <button class="quick-prompt" data-prompt="Fix grammar and spelling in this text:\n\n">
+            <span class="qp-icon">🔤</span>
+            <span>Fix grammar</span>
+          </button>
+          <button class="quick-prompt" data-prompt="Write a brief LinkedIn post about this topic:\n\n">
+            <span class="qp-icon">💼</span>
+            <span>LinkedIn post</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Input area -->
+    <footer class="input-area">
+      <div class="input-wrap">
+        <textarea
+          id="userInput"
+          class="user-input"
+          placeholder="Message LocalMind..."
+          rows="1"
+          maxlength="32000"
+        ></textarea>
+        <button class="send-btn" id="sendBtn" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M22 2L11 13M22 2L15 22 11 13 2 9l20-7z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="input-footer">
+        <span class="char-count" id="charCount">0 / 32000</span>
+        <span class="model-badge" id="modelBadge">No model</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

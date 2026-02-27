@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LocalMind Setup</title>
+  <link rel="stylesheet" href="setup.css">
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <div class="logo">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" fill="url(#g1)"/>
+          <path d="M8 12h8M12 8v8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="24" y2="24">
+              <stop offset="0%" stop-color="#6366f1"/>
+              <stop offset="100%" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div>
+          <h1>LocalMind</h1>
+          <p>Local AI Assistant — 100% Private</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Connection Status Banner -->
+    <div class="status-banner" id="statusBanner">
+      <div class="status-banner-icon" id="statusIcon">⏳</div>
+      <div>
+        <strong id="statusTitle">Checking Ollama status...</strong>
+        <p id="statusDesc">Please wait while we check if Ollama is running.</p>
+      </div>
+      <button class="btn btn-sm" id="retryBtn" style="display:none">Retry</button>
+    </div>
+
+    <!-- Steps -->
+    <div class="steps">
+      <!-- Step 1: Install Ollama -->
+      <div class="step" id="step1">
+        <div class="step-header">
+          <div class="step-num" id="step1Num">1</div>
+          <div>
+            <h2>Install Ollama</h2>
+            <p>Ollama runs AI models locally on your machine.</p>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="platform-tabs">
+            <button class="tab-btn active" data-tab="mac">macOS</button>
+            <button class="tab-btn" data-tab="linux">Linux</button>
+            <button class="tab-btn" data-tab="windows">Windows</button>
+          </div>
+
+          <div class="tab-content" id="tab-mac">
+            <div class="install-option">
+              <strong>Option A — Download App (Recommended)</strong>
+              <a href="https://ollama.com/download/mac" target="_blank" class="btn btn-primary">
+                Download Ollama for macOS
+              </a>
+              <span class="install-note">Requires macOS 11+ — runs as a background service automatically</span>
+            </div>
+            <div class="install-option">
+              <strong>Option B — Homebrew</strong>
+              <div class="code-block">
+                <code>brew install ollama</code>
+                <button class="copy-btn" data-copy="brew install ollama">Copy</button>
+              </div>
+              <div class="code-block">
+                <code>brew services start ollama</code>
+                <button class="copy-btn" data-copy="brew services start ollama">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-content hidden" id="tab-linux">
+            <div class="install-option">
+              <strong>One-line install</strong>
+              <div class="code-block">
+                <code>curl -fsSL https://ollama.com/install.sh | sh</code>
+                <button class="copy-btn" data-copy="curl -fsSL https://ollama.com/install.sh | sh">Copy</button>
+              </div>
+              <span class="install-note">Then start with: <code>ollama serve</code> or it starts automatically as a systemd service.</span>
+            </div>
+          </div>
+
+          <div class="tab-content hidden" id="tab-windows">
+            <div class="install-option">
+              <strong>Download installer</strong>
+              <a href="https://ollama.com/download/windows" target="_blank" class="btn btn-primary">
+                Download Ollama for Windows
+              </a>
+              <span class="install-note">Requires Windows 10+ — install and run as a background app</span>
+            </div>
+          </div>
+
+          <div class="enable-cors-info">
+            <h3>⚡ Enable CORS for Chrome (Required)</h3>
+            <p>Chrome extensions need Ollama to allow cross-origin requests. Set this environment variable before starting Ollama:</p>
+            <div class="tab-content" id="cors-mac">
+              <div class="code-block">
+                <code>launchctl setenv OLLAMA_ORIGINS "chrome-extension://*"</code>
+                <button class="copy-btn" data-copy='launchctl setenv OLLAMA_ORIGINS "chrome-extension://*"'>Copy</button>
+              </div>
+              <span class="install-note">Then restart Ollama from the menu bar.</span>
+            </div>
+            <div class="tab-content hidden" id="cors-linux">
+              <p>Edit the systemd service file:</p>
+              <div class="code-block">
+                <code>sudo systemctl edit ollama</code>
+                <button class="copy-btn" data-copy="sudo systemctl edit ollama">Copy</button>
+              </div>
+              <p>Add these lines:</p>
+              <div class="code-block">
+                <code>[Service]
+Environment="OLLAMA_ORIGINS=chrome-extension://*"</code>
+                <button class="copy-btn" data-copy='[Service]
+Environment="OLLAMA_ORIGINS=chrome-extension://*"'>Copy</button>
+              </div>
+              <div class="code-block">
+                <code>sudo systemctl daemon-reload && sudo systemctl restart ollama</code>
+                <button class="copy-btn" data-copy="sudo systemctl daemon-reload && sudo systemctl restart ollama">Copy</button>
+              </div>
+            </div>
+            <div class="tab-content hidden" id="cors-windows">
+              <p>Set the environment variable in System Properties → Advanced → Environment Variables:</p>
+              <p><strong>Variable name:</strong> <code>OLLAMA_ORIGINS</code></p>
+              <p><strong>Variable value:</strong> <code>chrome-extension://*</code></p>
+              <span class="install-note">Then restart Ollama from the system tray.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Download a Model -->
+      <div class="step" id="step2">
+        <div class="step-header">
+          <div class="step-num" id="step2Num">2</div>
+          <div>
+            <h2>Download an AI Model</h2>
+            <p>Choose a model based on your hardware. Smaller models are faster; larger models are more capable.</p>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="model-grid" id="modelGrid">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Manual pull -->
+          <div class="manual-pull">
+            <h3>Install from command line</h3>
+            <div class="code-block">
+              <code id="pullCmd">ollama pull phi3.5</code>
+              <button class="copy-btn" id="copyPullCmd">Copy</button>
+            </div>
+          </div>
+
+          <!-- Pull progress -->
+          <div class="pull-progress" id="pullProgress" style="display:none">
+            <div class="progress-header">
+              <span id="pullModelName">Downloading model...</span>
+              <button class="btn btn-sm btn-danger" id="cancelPullBtn">Cancel</button>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="progress-details" id="progressDetails">Starting...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Verify -->
+      <div class="step" id="step3">
+        <div class="step-header">
+          <div class="step-num" id="step3Num">3</div>
+          <div>
+            <h2>Start Chatting</h2>
+            <p>Everything is set up! Click the LocalMind icon in your toolbar to open the chat.</p>
+          </div>
+        </div>
+        <div class="step-body">
+          <div id="verifyStatus" class="verify-box">
+            <div class="verify-item" id="v-ollama">
+              <span class="verify-dot"></span>
+              <span>Ollama running at <code>localhost:11434</code></span>
+            </div>
+            <div class="verify-item" id="v-model">
+              <span class="verify-dot"></span>
+              <span id="v-model-text">At least one model installed</span>
+            </div>
+          </div>
+          <div class="ready-actions" id="readyActions" style="display:none">
+            <button class="btn btn-primary btn-lg" id="openChatBtn">
+              Open Chat ✨
+            </button>
+            <a href="options.html" class="btn btn-secondary">Settings</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tips section -->
+    <div class="tips-section">
+      <h2>💡 Recommended Models for Productivity</h2>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="tip-icon">✉️</div>
+          <h3>Email Writing</h3>
+          <p><strong>phi3.5</strong> or <strong>llama3.2:3b</strong> — Fast, precise, great at professional writing tasks.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">📝</div>
+          <h3>Summarization</h3>
+          <p><strong>mistral:7b</strong> or <strong>phi3.5</strong> — Excellent at condensing long documents into key points.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">💻</div>
+          <h3>Code Help</h3>
+          <p><strong>codellama:7b</strong> or <strong>qwen2.5-coder:3b</strong> — Specialized for code generation and debugging.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">🌐</div>
+          <h3>Multilingual</h3>
+          <p><strong>qwen2.5:3b</strong> — Strong multilingual support for translation and cross-language tasks.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <p>LocalMind is open source. Your conversations stay 100% on your device.</p>
+    </footer>
+  </div>
+
+  <script src="setup.js"></script>
+</body>
+</html>
